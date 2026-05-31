@@ -1,77 +1,83 @@
 # HadirMok App
 
-Flutter factory attendance app built with a feature-first, clean-architecture layout.
+Flutter factory attendance app with face selfie validation, employee dashboard, and admin monitoring.
 
-## Stack
+## Highlights
 
-- Flutter 3.29+
-- Firebase Auth
-- Firestore
-- Firebase Storage
-- Firebase Cloud Messaging
-- Google Maps
-- Geolocator
-- ML Kit Face Detection
-- Provider state management
+- Employee login, dashboard, and attendance history
+- Face selfie validation using ML Kit with blur and lighting checks
+- Admin dashboard with summaries, charts, and daily report CSV export
+- Notifications, payslips, and profile management
+- Provider-based state management and a feature-first layout
 
-## Design Reference
+## Tech Stack
 
-The UI implementation follows the exported Stitch assets in [design/](design/), with Deep Navy and Safety Orange as the primary brand colors.
+- Flutter (Material 3, Google Fonts)
+- Dart SDK ^3.12.0
+- Firebase Auth, Firestore, Storage, Cloud Messaging
+- ML Kit Face Detection, Camera
+- Provider, Shared Preferences
+- Charts, CSV export, local file storage
 
-## Workspace Ownership
+## Project Structure
 
-- Person 1: Authentication + Firebase
-- Person 2: GPS + Attendance
-- Person 3: Face Detection
-- Person 4: Admin + UI
+- App entry and routing in [lib/main.dart](lib/main.dart)
+- Theme and shared constants in [lib/core](lib/core)
+- Models, repositories, and services in [lib/data](lib/data)
+- Feature workspaces in [lib/features](lib/features)
+- UI screens, widgets, and providers in [lib/presentation](lib/presentation)
+- Shared routes, models, and constants in [lib/shared](lib/shared)
 
-## Person 3 Slice
+## Screens and Flows
 
-The face workspace lives under [lib/features/face_workspace](lib/features/face_workspace) and contains:
+- Splash, login, dashboard, history, notifications, profile, and payslip screens
+- Admin dashboard plus admin detail screens (approvals, late arrivals, absences, salaries, shift overlap, questions, chat)
+- Face selfie capture and validation flow
 
-- [selfie_camera_screen.dart](lib/features/face_workspace/screens/selfie_camera_screen.dart)
-- [face_success_screen.dart](lib/features/face_workspace/screens/face_success_screen.dart)
-- [face_failed_screen.dart](lib/features/face_workspace/screens/face_failed_screen.dart)
-- [camera_service.dart](lib/features/face_workspace/services/camera_service.dart)
-- [face_detector_service.dart](lib/features/face_workspace/services/face_detector_service.dart)
-- [image_upload_service.dart](lib/features/face_workspace/services/image_upload_service.dart)
+## Face Workspace
 
-Shared face-workspace contracts are in [lib/shared](lib/shared), including routes, colors, and validation models.
+- Source: [lib/features/face_workspace](lib/features/face_workspace)
+- Services: camera controller, ML Kit validation, and an upload stub
+- Validation checks: single face, blur detection, and lighting quality
+- Shared routes: [lib/shared/routes/face_workspace_routes.dart](lib/shared/routes/face_workspace_routes.dart)
+- Upload placeholder: [lib/features/face_workspace/services/image_upload_service.dart](lib/features/face_workspace/services/image_upload_service.dart)
 
-## Notes
+## Design and Branding
 
-- The app shell registers the face workspace routes so the screens can be opened directly.
-- The dashboard Clock In button opens the face selfie camera route first, then the face workspace handles validation and upload.
-- TODO comments mark the integration points that belong to Person 2's attendance flow.
+- Stitch exports and references are stored in [design](design)
+- Brand colors are defined in [lib/core/constants/app_colors.dart](lib/core/constants/app_colors.dart) and reused by [lib/shared/constants/face_workspace_colors.dart](lib/shared/constants/face_workspace_colors.dart)
 
-## Firebase Setup (Quick Start)
+## Getting Started
 
-This project already includes Android Firebase configuration. Follow these steps to complete platform setup and local development.
-
-1) Install FlutterFire CLI (once per machine):
-
-```bash
-dart pub global activate flutterfire_cli
-```
-
-2) Login to Firebase (each developer uses their own account that has access to the project):
+1) Install Flutter and the Android or iOS tooling for your platform.
+2) Install dependencies:
 
 ```bash
-firebase login
+flutter pub get
 ```
 
-3) Generate or update `lib/firebase_options.dart` for platforms you need (interactive):
+3) Run the app:
 
 ```bash
-flutterfire configure --project=hadirmok-app-a622c --out=lib/firebase_options.dart --platforms=android,ios
+flutter run
 ```
 
-4) Android: `android/app/google-services.json` is already present.
+## Firebase Setup
 
-5) iOS: Register an iOS app in the Firebase Console (bundle id must match `ios/Runner.xcodeproj`), then download `GoogleService-Info.plist` and add it to `ios/Runner/`.
+- Android config already exists at [android/app/google-services.json](android/app/google-services.json).
+- The app initializes Firebase using [lib/firebase_options.dart](lib/firebase_options.dart).
+- To regenerate Firebase options with FlutterFire CLI, run:
 
-6) Add required SHA keys to the Firebase Console for Google Sign-In or phone auth (Android debug/release keys).
+```bash
+flutterfire configure
+```
 
-7) Never commit service account keys or CI tokens; store them in your CI provider's secrets.
+- iOS setup requires adding the Firebase iOS config to the Runner target and enabling the required auth providers in the Firebase Console.
 
-If you want, I can attempt to run `flutterfire configure` from this environment — it may require an interactive login. If that fails I will show exact manual steps to finish configuration.
+## Assets
+
+- Images in [assets/images](assets/images) and app icons in [assets/icon](assets/icon)
+
+## Docs
+
+- Shared documentation link in [documents.txt](documents.txt)
