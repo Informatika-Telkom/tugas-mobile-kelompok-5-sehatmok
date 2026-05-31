@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "55180068571",
+    "project_id": "hadirmok-app-a622c",
+    "storage_bucket": "hadirmok-app-a622c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:55180068571:android:b1569a88533e53efffeefe",
+        "android_client_info": {
+          "package_name": "com.example.hadirmok_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDpdK5Oa0E0SX0CKu8ASc9eKoAFUU259gw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

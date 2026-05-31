@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>GPS Validation | Hadirmok</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c5c6ce",
+                    "primary": "#00030f",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#d8dadd",
+                    "inverse-surface": "#2d3133",
+                    "on-surface-variant": "#44474d",
+                    "on-tertiary-fixed": "#002113",
+                    "primary-container": "#0b1d3a",
+                    "on-secondary": "#ffffff",
+                    "tertiary-container": "#002315",
+                    "inverse-on-surface": "#eff1f4",
+                    "secondary-fixed-dim": "#ffb59d",
+                    "on-background": "#191c1e",
+                    "surface-container": "#eceef1",
+                    "on-error": "#ffffff",
+                    "surface": "#f7f9fc",
+                    "surface-tint": "#4f5e7f",
+                    "on-secondary-fixed-variant": "#832600",
+                    "tertiary": "#000502",
+                    "surface-container-high": "#e6e8eb",
+                    "surface-variant": "#e0e3e6",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#6ffbbe",
+                    "inverse-primary": "#b6c7ec",
+                    "outline": "#75777e",
+                    "secondary-fixed": "#ffdbd0",
+                    "on-secondary-fixed": "#390c00",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#7585a8",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#5d1900",
+                    "on-surface": "#191c1e",
+                    "primary-fixed": "#d7e2ff",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-tertiary-container": "#009869",
+                    "secondary": "#ab3500",
+                    "secondary-container": "#fe6a34",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-container-low": "#f2f4f7",
+                    "surface-bright": "#f7f9fc",
+                    "on-primary-fixed-variant": "#374766",
+                    "surface-container-highest": "#e0e3e6",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f7f9fc",
+                    "on-primary-fixed": "#091b38",
+                    "error": "#ba1a1a",
+                    "primary-fixed-dim": "#b6c7ec"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "stack-lg": "24px",
+                    "container-padding": "20px",
+                    "base": "8px",
+                    "stack-sm": "4px",
+                    "margin-mobile": "16px",
+                    "gutter-mobile": "12px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "title-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .map-container {
+            height: calc(100vh - 56px);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background-color: #f7f9fc;
+        }
+        .user-dot {
+            width: 16px;
+            height: 16px;
+            background: #4285F4;
+            border: 3px solid white;
+            border-radius: 50%;
+            position: absolute;
+            box-shadow: 0 0 0 10px rgba(66, 133, 244, 0.2);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0px rgba(66, 133, 244, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(66, 133, 244, 0); }
+            100% { box-shadow: 0 0 0 0px rgba(66, 133, 244, 0); }
+        }
+        .geofence {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(0, 152, 105, 0.1);
+            border: 2px dashed #009869;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+        .factory-pin {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -100%);
+            color: #fe6a34;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component) -->
+<header class="bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm w-full top-0 sticky flex items-center justify-between px-margin-mobile h-14 w-full z-50">
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-variant/50 transition-colors active:opacity-70 transition-opacity p-1 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="arrow_back">arrow_back</span>
+</button>
+<img alt="Hadirmok Logo" class="w-6 h-6 object-contain mr-1" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAB60lEQVR4AeyYvy8EQRTHj3+AQiJ6WoV/Qa1UofKjFL1QoJaIUk2lkaBRiVYoVBKdH9H6kaAQPm8vl0yxczv7bt7ucXN5n9nJ7bw3831v9iZ7/Y0//kkC6i5gqkCbCqxx7xl+wMysKrDNijdgGEzNSsCc6aqd4FYChpw5TLtWAkwX7QZPAtxs1NFPFagj6+6cPV2B1kkrp+2qm5Uq+9oKuCetnLZbLFpOXi7VmlZA3km7UO3Sm7NpBeSdtCPNkNW27QTE3uOx42WZ8gmIvcdjx8sWL41PQOw9HjuerD3DJyBnjzc62eOx42WLl8YnQO7lIW9XQt49+U7uCdIPQcYKMlb1jJQVIBNZoH5GukWA+hnpFgHqZ6RbBKi3ZRKgTl0kx1SBSIlUh0kVUKcukuO/rcB7pAR1EuYtxNlXgacQZ+MxDyHxfQKuQpyNx1yGxPcJOA1xNh5zHBLfJ+AQ53uoy26Z+AgKzSfgA895qMsWmfgLCs0nQBzPaOQtiUultsxsFxBk7QRIAPnHbZ1O67WPrpl9E3kFdiHYigRIoE2aKXiEMCs/6g6XSdiBUhYiQAKe0IzCDOzDDbyC1l5wvIY9mIYxOIfSFipAAn/SHMAsjMMA9CkZxG8ClkB+8bjorIwA3QzGXkmAcYILw/8CAAD//7ZuiuoAAAAGSURBVAMAAwpDYUihDF4AAAAASUVORK5CYII="/><h1 class="font-title-lg text-title-lg text-primary dark:text-inverse-primary">Location Verification</h1>
+</div>
+<button class="hover:bg-surface-variant/50 transition-colors active:opacity-70 transition-opacity p-1 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" data-icon="admin_panel_settings">admin_panel_settings</span>
+</button>
+</header>
+<main class="relative">
+<!-- Interactive Map Canvas -->
+<div class="map-container">
+<img alt="Light minimalist city map" class="w-full h-full object-cover opacity-60 grayscale-[0.2]" data-alt="A clean, minimalist high-angle view of a modern urban landscape presented in a light-mode map aesthetic. The scene uses a soft palette of light greys, off-whites, and subtle blue-tinted roads to create a professional and calm navigational backdrop. Wide boulevards and geometric building blocks are visible, bathed in diffused, overhead midday lighting that eliminates harsh shadows. The style is technical and precise, evoking the feel of a high-end enterprise GPS software interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMCD3iWyDFvE07lsmYv8w9wMGcHXcHUBlSNJoadRfOH2F4fc0kP4svPYBltMyXq-f3SIY9YAP1GR00FLjTjPTQBTapiJLJg2fveTaPKAKH1kYERI1OI0znQHGZmAO2projfcutVqsshdmeRPHT589jcZDFcPR3MBSfh7s3sNLtAnS-03FwyrztaS6df9E3CxIZCxb0rDxitJ2Xrful3PJ6iYtalwqSkS-G5sPhVUZ-S2Xg44vpL1kQpeywPRl6NrcGdjOF26GsVxOb"/>
+<!-- Map Overlays -->
+<div class="geofence"></div>
+<div class="factory-pin">
+<span class="material-symbols-outlined text-[40px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap bg-inverse-surface text-inverse-on-surface px-3 py-1 rounded-lg font-label-sm text-label-sm shadow-md">
+                    Detroit Factory #4
+                </div>
+</div>
+<!-- User Blue Dot (Simulated 150m away from center) -->
+<div class="user-dot" style="top: 55%; left: 45%;"></div>
+</div>
+<!-- Floating Action Overlay (Validation Card) -->
+<div class="fixed bottom-0 left-0 w-full p-margin-mobile z-40">
+<div class="bg-surface-container-lowest rounded-xl shadow-lg border border-outline-variant p-stack-md max-w-lg mx-auto transform transition-all duration-300 translate-y-0">
+<div class="flex items-center justify-between mb-stack-md">
+<div class="flex items-center gap-3">
+<div class="bg-tertiary-fixed rounded-full p-2 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" data-icon="location_searching">location_searching</span>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Status</p>
+<h2 class="font-headline-sm text-headline-sm text-primary">Within Range</h2>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Distance</p>
+<p class="font-title-lg text-title-lg text-secondary">150m</p>
+</div>
+</div>
+<div class="space-y-stack-md">
+<div class="flex items-center gap-2 p-3 bg-surface-container rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<p class="font-body-md text-body-md text-on-surface">GPS coordinates validated by Hadirmok servers.</p>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-title-lg text-title-lg hover:bg-primary-container transition-all active:scale-95 flex items-center justify-center gap-3" onclick="handleVerification()">
+                        Proceed to Verification
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Floating Zoom Controls -->
+<div class="absolute right-margin-mobile top-margin-mobile flex flex-col gap-2 z-30">
+<button class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center shadow-md active:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="add">add</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center shadow-md active:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface" data-icon="remove">remove</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-lowest border border-outline-variant rounded-full flex items-center justify-center shadow-md active:bg-surface-variant transition-colors mt-4">
+<span class="material-symbols-outlined text-on-surface" data-icon="my_location" style="font-variation-settings: 'FILL' 1;">my_location</span>
+</button>
+</div>
+</main>
+<!-- Interactions Script -->
+<script>
+        function handleVerification() {
+            const btn = event.currentTarget;
+            btn.innerHTML = `
+                <span class="material-symbols-outlined animate-spin" data-icon="progress_activity">progress_activity</span>
+                Verifying...
+            `;
+            btn.disabled = true;
+            btn.classList.add('opacity-80');
+            
+            setTimeout(() => {
+                btn.innerHTML = `
+                    <span class="material-symbols-outlined" data-icon="done_all">done_all</span>
+                    Validated
+                `;
+                btn.classList.replace('bg-primary', 'bg-on-tertiary-container');
+            }, 1500);
+        }
+
+        // Minor parallax/movement effect for the blue dot to simulate high precision GPS jitter
+        setInterval(() => {
+            const dot = document.querySelector('.user-dot');
+            const jitterX = (Math.random() - 0.5) * 0.1;
+            const jitterY = (Math.random() - 0.5) * 0.1;
+            const currentTop = parseFloat(dot.style.top);
+            const currentLeft = parseFloat(dot.style.left);
+            dot.style.top = (currentTop + jitterY) + '%';
+            dot.style.left = (currentLeft + jitterX) + '%';
+        }, 3000);
+    </script>
+</body></html>
